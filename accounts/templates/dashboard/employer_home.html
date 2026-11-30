@@ -1,0 +1,49 @@
+{% extends 'dashboard/employer_base.html' %}
+{% block dash_content %}
+<div class="row g-3 mb-4">
+    <div class="col-6 col-md-3">
+        <div class="stat-card shadow-sm">
+            <div class="num">{{ total_jobs }}</div><small class="text-muted">Active Jobs</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card shadow-sm">
+            <div class="num">{{ total_applicants }}</div><small class="text-muted">Applicants</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card shadow-sm">
+            <div class="num">{{ shortlisted }}</div><small class="text-muted">Shortlisted</small>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="stat-card shadow-sm">
+            <div class="num">{{ pending }}</div><small class="text-muted">Pending</small>
+        </div>
+    </div>
+</div>
+
+<div class="card-soft p-3 table-responsive">
+    <h6 class="mb-3">Recent Applicants</h6>
+    <table class="table align-middle">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>Job</th>
+                <th>Status</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in recent_apps %}
+            <tr>
+                <td>{{ app.student.full_name }}</td>
+                <td>{{ app.job.title }}</td>
+                <td><span class="status status-{{ app.status }}">{{ app.get_status_display }}</span></td>
+                <td><a href="{% url 'applicants' app.job.pk %}" class="btn btn-sm btn-outline-primary">Review</a></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

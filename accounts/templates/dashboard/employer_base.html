@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <aside class="col-12 col-lg-3">
+            <div class="sidebar">
+                <ul class="nav flex-lg-column flex-row flex-wrap gap-1">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'employer_dashboard' %}"><i
+                                class="bi bi-speedometer2"></i> Overview</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'job_create' %}"><i
+                                class="bi bi-plus-circle"></i> Post a Job</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'employer_jobs' %}"><i
+                                class="bi bi-briefcase"></i> My Jobs</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'profile' %}"><i class="bi bi-building"></i>
+                            Company Profile</a></li>
+                </ul>
+            </div>
+        </aside>
+        <section class="col-12 col-lg-9">{% block dash_content %}{% endblock %}</section>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'dashboard/employer_base.html' %}
+{% block dash_content %}
+<h5 class="mb-3">Applicants for {{ job.title }}</h5>
+<div class="card-soft p-3 table-responsive">
+    <table class="table align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Student</th>
+                <th>University</th>
+                <th>Applied</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for app in applications %}
+            <tr>
+                <td>{{ app.student.full_name }}<br><small class="text-muted">{{ app.student.user.email }}</small></td>
+                <td>{{ app.student.university|default:"-" }}</td>
+                <td>{{ app.applied_at|date:"M d, Y" }}</td>
+                <td><span class="status status-{{ app.status }}">{{ app.get_status_display }}</span></td>
+                <td>
+                    <form method="post" class="d-flex gap-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="app_id" value="{{ app.pk }}">
+                        <select name="status" class="form-select form-select-sm">
+                            {% for value, label in status_choices %}
+                            <option value="{{ value }}" {% if app.status==value %}selected{% endif %}>{{ label }}
+                            </option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn btn-sm btn-primary">Update</button>
+                        {% if app.student.cv %}
+                        <a href="{{ app.student.cv.url }}" target="_blank"
+                            class="btn btn-sm btn-outline-secondary">CV</a>
+                        {% endif %}
+                    </form>
+                    {% if app.cover_letter %}
+                    <details class="mt-2 small">
+                        <summary>Cover letter</summary>{{ app.cover_letter|linebreaksbr }}
+                    </details>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" class="text-center text-muted py-4">No applicants yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

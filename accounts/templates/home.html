@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+    <div class="container text-center">
+        <h1>Find your next job or internship</h1>
+        <p class="lead mb-4">Search opportunities, apply online, and track every application.</p>
+        <form method="get" action="{% url 'job_list' %}" class="search-box mx-auto" style="max-width:800px">
+            <div class="row g-2">
+                <div class="col-12 col-md-5"><input name="q" class="form-control" placeholder="Job title or keyword">
+                </div>
+                <div class="col-6 col-md-3"><input name="location" class="form-control" placeholder="Location"></div>
+                <div class="col-6 col-md-2">
+                    <select name="type" class="form-select">
+                        <option value="">All</option>
+                        <option value="job">Job</option>
+                        <option value="internship">Internship</option>
+                    </select>
+                </div>
+                <div class="col-12 col-md-2"><button class="btn btn-primary w-100">Search</button></div>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="container py-5">
+    <h4 class="mb-4">Latest Opportunities</h4>
+    <div class="row g-4">
+        {% for job in latest_jobs %}
+        <div class="col-12 col-md-6 col-lg-4">{% include 'partials/job_card.html' %}</div>
+        {% empty %}
+        <p class="text-muted">No opportunities posted yet.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

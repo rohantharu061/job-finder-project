@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Browse Jobs{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="row g-4">
+        <aside class="col-12 col-lg-3">
+            <form method="get" class="card-soft p-3">
+                <h6 class="mb-3">Filters</h6>
+                <div class="mb-3">
+                    <label class="form-label small">Keyword</label>
+                    <input name="q" value="{{ request.GET.q }}" class="form-control">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small">Type</label>
+                    <select name="type" class="form-select">
+                        <option value="">All</option>
+                        {% for t in type_options %}
+                        <option value="{{ t.value }}" {{ t.selected }}>{{ t.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label small">Location</label>
+                    <input name="location" value="{{ request.GET.location }}" class="form-control">
+                </div>
+                <button class="btn btn-primary w-100">Apply Filters</button>
+            </form>
+        </aside>
+
+        <section class="col-12 col-lg-9">
+            <p class="text-muted">{{ page_obj.paginator.count }} results</p>
+            <div class="row g-4">
+                {% for job in page_obj %}
+                <div class="col-12 col-md-6">{% include 'partials/job_card.html' %}</div>
+                {% empty %}
+                <p>No matching opportunities found.</p>
+                {% endfor %}
+            </div>
+
+            {% if page_obj.has_other_pages %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link"
+                            href="?page={{ page_obj.previous_page_number }}&{{ query_string }}">Prev</a></li>
+                    {% endif %}
+                    <li class="page-item active"><span class="page-link">{{ page_obj.number }}</span></li>
+                    {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link"
+                            href="?page={{ page_obj.next_page_number }}&{{ query_string }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </section>
+    </div>
+</div>
+{% endblock %}
